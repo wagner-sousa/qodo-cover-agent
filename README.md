@@ -12,7 +12,7 @@ The skill treats Qodo Cover as a test-generation assistant. Generated tests are 
 
 ## About
 
-The skill detects the project stack, loads the matching adapter, verifies prerequisites, builds a verified `cover-agent` command, protects production files, reviews generated tests, validates them, and reports the result.
+The skill detects the project stack, loads the matching adapter, selects the requested generation mode, verifies prerequisites, builds a verified `cover-agent` command, protects production files, reviews generated tests with a mutation-style check, validates them, and reports the result.
 
 It does not install the CLI, install dependencies, change model or API configuration, edit production code to reach a coverage target, or commit generated tests without review.
 
@@ -54,6 +54,8 @@ skills/qodo-cover-agent/
     cli-contract.md
     coverage-formats.md
     generated-test-review.md
+    testing-strategy.md
+    bibliography.md
     project-adapter-template.md
     adapters/
       php-phpunit.md
@@ -106,6 +108,8 @@ The command contract follows the installed `cover-agent --help` and the official
 - <https://github.com/qodo-ai/qodo-cover/blob/main/README.md>
 
 The Python and JavaScript adapter examples come from the upstream README and example directories. The PHP adapter is project-derived because upstream has no PHP example.
+
+Testing principles consulted from the [Qodo testing blog](https://www.qodo.ai/blog/category/testing/) are listed in `skills/qodo-cover-agent/references/bibliography.md`.
 
 ## License
 

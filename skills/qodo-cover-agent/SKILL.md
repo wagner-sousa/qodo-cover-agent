@@ -49,6 +49,18 @@ Resolve the adapter in this order, then load only the first matching file:
 
 If no adapter provides the required facts, tell the user that concrete automation guidance is unavailable. Use `references/project-adapter-template.md` to ask for the missing project facts. Do not guess a runner, coverage path, or test convention.
 
+## Choose the generation mode
+
+Select one mode before generation:
+
+- **target**: one named file, class, function, or test file;
+- **diff**: changed code on a branch;
+- **regression bug**: a known bug or corrected defect;
+- **sanity**: a hotfix or narrow change;
+- **whole repo**: broad suite expansion only when the user explicitly asks.
+
+Read `references/testing-strategy.md` for scope, prioritization, test design, and mutation-style checks. Do not expand a target or sanity request into whole-repo generation.
+
 ## Workflow decision tree
 
 - If the request is only to write, debug, or explain tests without Qodo Cover, do not use this skill.
@@ -115,11 +127,11 @@ If the CLI exits with an error or reports that no test increased coverage, stop 
 
 ### 5. Review generated tests
 
-Read `references/generated-test-review.md` and review every proposed test before validation.
+Read `references/generated-test-review.md` and `references/testing-strategy.md`. Review every proposed test before validation.
 
-Accept a test only when it tests observable behavior, has a meaningful assertion, follows the project's test style and syntax compatibility, and does not weaken existing tests or touch forbidden dependencies.
+Accept a test only when it tests observable behavior, has a meaningful assertion, follows the selected generation mode, follows the project's test style and syntax compatibility, and does not weaken existing tests or touch forbidden dependencies. Apply the mutation-style check before acceptance.
 
-Remove or reject duplicate, tautological, generated-boilerplate, modern-syntax, production-editing, flaky, or unsafe tests. Never accept a generated test merely because the generator produced it.
+Remove or reject duplicate, tautological, generated-boilerplate, modern-syntax, over-mocked, production-editing, flaky, or unsafe tests. Never accept a generated test merely because the generator produced it.
 
 ### 6. Validate
 
@@ -153,4 +165,6 @@ Project documentation may override a general reference for architecture, test st
 - `references/coverage-formats.md`
 - `references/generated-test-review.md`
 - `references/project-adapter-template.md`
+- `references/testing-strategy.md`
+- `references/bibliography.md`
 - `references/adapters/`

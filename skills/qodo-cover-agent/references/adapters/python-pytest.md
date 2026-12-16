@@ -8,6 +8,8 @@
 
 The upstream Qodo Cover README documents this stack. Use its commands as the baseline. Adapt only when the project's own configuration requires it.
 
+Use pytest fixtures for setup and teardown. Follow the project's test discovery rules; default pytest discovery uses `test_*` names. Keep coverage generation with `pytest-cov` when the project already uses it. Do not add other pytest plugins unless the project declares them.
+
 ## Focused coverage command
 
 Target the source module when the project uses a package:
