@@ -1,0 +1,4 @@
+interface:
+  display_name: "Qodo Cover Agent"
+  short_description: "Generate and review unit tests with the installed cover-agent CLI"
+  default_prompt: "Use $qodo-cover-agent to propose and review unit tests with Qodo Cover."
